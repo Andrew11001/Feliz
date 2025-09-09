@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEINSA Motors - Día del Niño</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #b85000;
+            --secondary: #C8102E;
+            --accent: #FF9800;
+            --dark: #0c0e2a;
+            --light: #bbdefb;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #1a237e 50%, #283593 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header con imagen */
+        .header-container {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #ffeb3b;
+            text-shadow: 0 0 15px rgba(255, 235, 59, 0.7);
+        }
+        
+        .header-subtitle {
+            font-size: 1.8rem;
+            color: #e1bee7;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffeb3b;
+            text-shadow: 0 0 15px rgba(255, 235, 59, 0.7);
+            letter-spacing: 2px;
+        }
+        
+        .logo-subtext {
+            font-size: 1.2rem;
+            color: #e1bee7;
+            margin-left: 15px;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ffeb3b, #ff9800, #ff5722);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.6rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: #bbdefb;
+            line-height: 1.6;
+        }
+        
+        /* Name Form */
+        .name-form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .name-input {
+            flex-grow: 1;
+            padding: 15px 25px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            border: 2px solid #7b1fa2;
+            min-width: 250px;
+            transition: all 0.3s ease;
+        }
+        
+        .name-input:focus {
+            outline: none;
+            border-color: #ff9800;
+            box-shadow: 0 0 15px rgba(255, 152, 0, 0.5);
+            transform: scale(1.02);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(90deg, #ff5722, #ff9800);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 152, 0, 0.5);
+        }
+        
+        /* Message Container */
+        .message-container {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 40px 30px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .message {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            color: #ffeb3b;
+            text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+            padding: 20px;
+            max-width: 900px;
+            line-height: 1.4;
+        }
+        
+        /* Game Section */
+        .game-section {
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .game-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #ffeb3b;
+            text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+        }
+        
+        .game-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+            border: 3px solid #ff9800;
+        }
+        
+        .road {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #333;
+            overflow: hidden;
+        }
+        
+        .road-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 40px,
+                #ffeb3b 40px,
+                #ffeb3b 80px
+            );
+            background-size: 100% 80px;
+            animation: roadMove 1.5s linear infinite;
+        }
+        
+        /* Carro mejorado */
+        .car {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 160px;
+            z-index: 10;
+            transition: left 0.2s ease, transform 0.3s ease;
+        }
+        
+        .car-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #0057B8, #003b7a);
+            border-radius: 10px 10px 5px 5px;
+            overflow: hidden;
+        }
+        
+        .car-roof {
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            width: 60px;
+            height: 50px;
+            background: linear-gradient(160deg, #87CEEB, #E0F7FA);
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 0 10px rgba(135, 206, 235, 0.5);
+        }
+        
+        .car-trunk {
+            position: absolute;
+            top: 70px;
+            left: 10px;
+            width: 60px;
+            height: 70px;
+            background: linear-gradient(to bottom, #00458f, #003b7a);
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .car-details {
+            position: absolute;
+            top: 75px;
+            left: 15px;
+            width: 50px;
+            height: 5px;
+            background: #ff9800;
+            border-radius: 2px;
+        }
+        
+        .car-details::before, .car-details::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 15px;
+            background: #ff9800;
+            top: -5px;
+            border-radius: 2px;
+        }
+        
+        .car-details::after {
+            right: 0;
+        }
+        
+        .wheel {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: #222;
+            border-radius: 50%;
+            bottom: 5px;
+            border: 2px solid #444;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .wheel::before {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #444;
+            border-radius: 50%;
+            top: 5px;
+            left: 5px;
+        }
+        
+        .wheel.front {
+            left: 8px;
+        }
+        
+        .wheel.rear {
+            right: 8px;
+        }
+        
+        .car-brand {
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Obstáculos */
+        .obstacle {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, var(--secondary), #8a0b20);
+            border-radius: 8px;
+            top: -70px;
+            animation: obstacleMove 4s linear infinite;
+            z-index: 5;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .game-controls {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            padding: 15px 30px;
+            background: rgba(255, 152, 0, 0.2);
+            color: #ffeb3b;
+            border: 2px solid #ff9800;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 152, 0, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+        }
+        
+        .score {
+            margin-top: 25px;
+            font-size: 1.5rem;
+            color: #ffeb3b;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .game-over {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            display: none;
+        }
+        
+        .game-over h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ff5252;
+        }
+        
+        .game-over p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+        
+        .restart-btn {
+            padding: 15px 30px;
+            background: linear-gradient(90deg, #ff5722, #ff9800);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .restart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.5);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 0 30px;
+            margin-top: 60px;
+            border-top: 2px solid rgba(255, 215, 0, 0.3);
+            color: #bbdefb;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 30px 0;
+            font-size: 2rem;
+        }
+        
+        .social-icons a {
+            color: #ff9901;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: #ffeb3b;
+            transform: translateY(-5px);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes roadMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 80px; }
+        }
+        
+        @keyframes obstacleMove {
+            0% { top: -70px; }
+            100% { top: 600px; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .message {
+                font-size: 2rem;
+            }
+            
+            .game-container {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2.2rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .logo-text {
+                font-size: 2.5rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .message {
+                font-size: 1.8rem;
+            }
+            
+            .name-input, .submit-btn {
+                width: 100%;
+            }
+            
+            .game-container {
+                height: 350px;
+            }
+            
+            .car {
+                width: 60px;
+                height: 120px;
+            }
+            
+            .car-roof {
+                width: 40px;
+                height: 35px;
+                left: 10px;
+            }
+            
+            .car-trunk {
+                width: 40px;
+                height: 65px;
+                left: 10px;
+            }
+            
+            .obstacle {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .control-btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-text">🦸🏻‍♀️CAPITAL HUMANO</div>
+                    <div class="logo-subtext">RH 🧗🏻‍♂️</div>
+                </div>
+                <h1 class="header-title">Revolucionamos y Líderamos desde nuestro corazones ❤️</h1>
+                <p class="header-subtitle">En Age creemos en ese niñ@ creativo"</p>
+            </div>
+        </div>
+        
+        <section class="hero">
+            <h1 class="hero-title">Feliz Día del Niñ@ </h1>
+            <p class="hero-subtitle">En VEINSA Motors celebramos a los pequeños en nuestro interior con alegría y diversión. Ingresa el nombre del niño o niña para personalizar tu mensaje.</p>
+            
+            <form class="name-form" id="nameForm">
+                <input type="text" class="name-input" id="nameInput" placeholder="Ingresa el nombre del niño/niña" required>
+                <button type="submit" class="submit-btn">Personalizar Mensaje</button>
+            </form>
+        </section>
+        
+        <div class="message-container">
+            <div class="message" id="message">¡Feliz Día del Niñ@! EN VEINSA Motors</div>
+        </div>
+        
+        <div class="game-section">
+            <h2 class="game-title">Maneja el Auto de Lujo</h2>
+            <div class="game-container">
+                <div class="road">
+                    <div class="road-lines"></div>
+                    <div class="car" id="playerCar">
+                        <div class="car-body">
+                            <div class="car-roof"></div>
+                            <div class="car-trunk"></div>
+                            <div class="car-details"></div>
+                            <div class="wheel front"></div>
+                            <div class="wheel rear"></div>
+                            <div class="car-brand">VEINSA</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-over" id="gameOver">
+                    <h2>¡Game Over!</h2>
+                    <p>Puntuación: <span id="finalScore">0</span></p>
+                    <button class="restart-btn" id="restartBtn">Jugar de Nuevo</button>
+                </div>
+            </div>
+            <div class="game-controls">
+                <button class="control-btn" id="leftBtn"><i class="fas fa-arrow-left"></i> Izquierda</button>
+                <button class="control-btn" id="rightBtn">Derecha <i class="fas fa-arrow-right"></i></button>
+                <button class="control-btn" id="jumpBtn"><i class="fas fa-arrow-up"></i> Saltar</button>
+            </div>
+            <div class="score" id="score">Puntuación: 0</div>
+            <p class="game-instructions">Usa los botones o las flechas del teclado para mover el auto y esquivar los obstáculos.</p>
+        </div>
+        
+        <footer>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p>VEINSA Motors © 2023 - Revolucionando la Movilidad</p>
+            <p>Celebrando el Día del Niño con alegría y diversión</p>
+        </footer>
+    </div>
+
+    <script>
+        // Personalización del mensaje
+        document.getElementById('nameForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('nameInput').value.trim() || 'niño/niña';
+            document.getElementById('message').textContent = `¡Feliz Día del Niñ@ ${name}! para todo Age Holding`;
+            
+            // Efecto de celebración
+            const messageContainer = document.querySelector('.message-container');
+            messageContainer.style.background = 'linear-gradient(45deg, #ff5722, #ff9800, #ffeb3b)';
+            
+            setTimeout(() => {
+                messageContainer.style.background = 'rgba(0, 0, 0, 0.4)';
+            }, 1000);
+            
+            // Añadir confeti (efecto visual)
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'absolute';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.background = getRandomColor();
+                confetti.style.borderRadius = '50%';
+                confetti.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = '-20px';
+                confetti.style.zIndex = '9999';
+                
+                document.body.appendChild(confetti);
+                
+                // Eliminar después de la animación
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        });
+        
+        function getRandomColor() {
+            const colors = ['#ffeb3b', '#ff9800', '#f44336', '#2196f3', '#4caf50', '#9c27b0'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // Juego de conducción
+        document.addEventListener('DOMContentLoaded', function() {
+            const playerCar = document.getElementById('playerCar');
+            const gameContainer = document.querySelector('.game-container');
+            const road = document.querySelector('.road');
+            const scoreElement = document.getElementById('score');
+            const gameOverScreen = document.getElementById('gameOver');
+            const finalScoreElement = document.getElementById('finalScore');
+            const restartBtn = document.getElementById('restartBtn');
+            
+            let carPosition = 1; // 0: izquierda, 1: centro, 2: derecha
+            let isJumping = false;
+            let score = 0;
+            let obstacles = [];
+            let gameInterval;
+            let isGameOver = false;
+            
+            // Posiciones de carril
+            const lanePositions = ['25%', '50%', '75%'];
+            
+            // Actualizar posición del auto
+            function updateCarPosition() {
+                playerCar.style.left = lanePositions[carPosition];
+            }
+            
+            // Mover a la izquierda
+            function moveLeft() {
+                if (carPosition > 0 && !isGameOver) {
+                    carPosition--;
+                    updateCarPosition();
+                }
+            }
+            
+            // Mover a la derecha
+            function moveRight() {
+                if (carPosition < 2 && !isGameOver) {
+                    carPosition++;
+                    updateCarPosition();
+                }
+            }
+            
+            // Saltar
+            function jump() {
+                if (!isJumping && !isGameOver) {
+                    isJumping = true;
+                    playerCar.style.transform = 'translateX(-50%) translateY(-50px)';
+                    
+                    setTimeout(() => {
+                        playerCar.style.transform = 'translateX(-50%) translateY(0)';
+                        isJumping = false;
+                    }, 600);
+                }
+            }
+            
+            // Crear obstáculo
+            function createObstacle() {
+                if (isGameOver) return;
+                
+                const obstacle = document.createElement('div');
+                obstacle.className = 'obstacle';
+                
+                // Posición aleatoria
+                const lane = Math.floor(Math.random() * 3);
+                obstacle.style.left = lanePositions[lane];
+                
+                // Icono aleatorio
+                const icons = ['🚧', '⛽', '🔧', '🚨', '🛑'];
+                obstacle.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                
+                road.appendChild(obstacle);
+                obstacles.push({
+                    element: obstacle,
+                    lane: lane,
+                    passed: false
+                });
+                
+                // Eliminar obstáculo cuando salga de la pantalla
+                setTimeout(() => {
+                    if (obstacle.parentNode) {
+                        road.removeChild(obstacle);
+                        obstacles = obstacles.filter(obs => obs.element !== obstacle);
+                    }
+                }, 5000);
+            }
+            
+            // Verificar colisiones
+            function checkCollisions() {
+                if (isGameOver) return;
+                
+                const carRect = playerCar.getBoundingClientRect();
+                
+                for (let obstacle of obstacles) {
+                    const obstacleRect = obstacle.element.getBoundingClientRect();
+                    
+                    // Verificar si hay superposición
+                    if (!isJumping && 
+                        carRect.left < obstacleRect.right &&
+                        carRect.right > obstacleRect.left &&
+                        carRect.top < obstacleRect.bottom &&
+                        carRect.bottom > obstacleRect.top) {
+                        
+                        // Colisión detectada
+                        gameOver();
+                        return;
+                    }
+                    
+                    // Aumentar puntuación si se pasa un obstáculo
+                    if (!obstacle.passed && obstacleRect.top > carRect.bottom) {
+                        obstacle.passed = true;
+                        score += 10;
+                        scoreElement.textContent = `Puntuación: ${score}`;
+                    }
+                }
+            }
+            
+            // Game over
+            function gameOver() {
+                isGameOver = true;
+                clearInterval(gameInterval);
+                finalScoreElement.textContent = score;
+                gameOverScreen.style.display = 'flex';
+                
+                // Efecto de explosión
+                playerCar.style.transform = 'translateX(-50%) scale(1.2)';
+                playerCar.style.opacity = '0.7';
+            }
+            
+            // Reiniciar juego
+            function resetGame() {
+                // Eliminar obstáculos
+                obstacles.forEach(obs => {
+                    if (obs.element.parentNode) {
+                        road.removeChild(obs.element);
+                    }
+                });
+                obstacles = [];
+                
+                // Reiniciar variables
+                carPosition = 1;
+                score = 0;
+                isJumping = false;
+                isGameOver = false;
+                updateCarPosition();
+                playerCar.style.transform = 'translateX(-50%)';
+                playerCar.style.opacity = '1';
+                scoreElement.textContent = `Puntuación: ${score}`;
+                gameOverScreen.style.display = 'none';
+                
+                // Reiniciar juego
+                startGame();
+            }
+            
+            // Iniciar juego
+            function startGame() {
+                gameInterval = setInterval(() => {
+                    createObstacle();
+                    checkCollisions();
+                }, 1500);
+            }
+            
+            // Event listeners para botones
+            document.getElementById('leftBtn').addEventListener('click', moveLeft);
+            document.getElementById('rightBtn').addEventListener('click', moveRight);
+            document.getElementById('jumpBtn').addEventListener('click', jump);
+            restartBtn.addEventListener('click', resetGame);
+            
+            // Event listeners para teclado
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft') moveLeft();
+                if (e.key === 'ArrowRight') moveRight();
+                if (e.key === 'ArrowUp' || e.key === ' ') jump();
+            });
+            
+            // Iniciar el juego
+            startGame();
+            
+            // Añadir estilos para la animación de confeti
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fall {
+                    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
